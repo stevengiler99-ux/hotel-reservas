@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Reserva de Hotel</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formulario">
+
+    <!-- Nombre -->
+    <ion-item>
+      <ion-label position="floating">Nombre del cliente</ion-label>
+      <ion-input formControlName="nombre" type="text"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="nombre?.invalid && nombre?.touched">
+      El nombre es obligatorio.
+    </ion-note>
+
+    <!-- Fecha de ingreso -->
+    <ion-item>
+      <ion-label position="floating">Fecha de ingreso</ion-label>
+      <ion-input formControlName="fechaIngreso" type="date" [min]="fechaMinima"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="fechaIngreso?.invalid && fechaIngreso?.touched">
+      <span *ngIf="fechaIngreso?.errors?.['required']">La fecha es obligatoria.</span>
+      <span *ngIf="fechaIngreso?.errors?.['fechaInvalida']">La fecha no puede ser menor a hoy.</span>
+    </ion-note>
+
+    <!-- Número de noches -->
+    <ion-item>
+      <ion-label position="floating">Número de noches</ion-label>
+      <ion-input formControlName="noches" type="number" min="1"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="noches?.invalid && noches?.touched">
+      <span *ngIf="noches?.errors?.['required']">Las noches son obligatorias.</span>
+      <span *ngIf="noches?.errors?.['min']">Debe ser mayor a 0.</span>
+    </ion-note>
+
+    <!-- Número de habitación -->
+    <ion-item>
+      <ion-label position="floating">Número de habitación</ion-label>
+      <ion-input formControlName="habitacion" type="text" maxlength="3"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="habitacion?.invalid && habitacion?.touched">
+      <span *ngIf="habitacion?.errors?.['required']">La habitación es obligatoria.</span>
+      <span *ngIf="habitacion?.errors?.['pattern']">Debe contener exactamente 3 dígitos.</span>
+    </ion-note>
+
+    <!-- Botón -->
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      [disabled]="formulario.invalid"
+      (click)="reservar()">
+      Reservar
+    </ion-button>
+
+    <p class="estado">Formulario válido: {{ formulario.valid }}</p>
+
+  </form>
+</ion-content>
